@@ -4,7 +4,16 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>attendly</title>
+    <title>Attendly · Attendance tracker</title>
+    <meta name="description" content="Track lectures, attendance goals and safe bunks." />
+    <meta name="theme-color" content="#b3122e" />
+    <script>
+      // Apply the theme before first paint to avoid a flash
+      var saved;
+      try { saved = localStorage.getItem("attendly-theme"); } catch (e) {}
+      document.documentElement.dataset.theme =
+        saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    </script>
   </head>
   <body>
     <div id="root"></div>
