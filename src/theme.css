@@ -139,3 +139,37 @@ body::after { display: block; inset: 0; opacity: .55;
 @keyframes breathe { from { opacity: .6; } to { opacity: 1; } }
 /* Each layer moves by whole tiles, so the loop has no visible jump */
 @keyframes embers { to { background-position: 230px -900px, -310px -840px, 170px -1200px, -270px -720px; } }
+
+/* Mobile bottom navigation fix */
+@media (max-width: 600px) {
+  .sidebar-navigation {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    gap: 0;
+  }
+
+  .nav-item {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: none;
+    padding: 5px 1px;
+    gap: 4px;
+    font-size: 9px;
+    line-height: 1.1;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  .nav-item span {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: center;
+  }
+
+  .nav-item svg {
+    flex-shrink: 0;
+  }
+}
