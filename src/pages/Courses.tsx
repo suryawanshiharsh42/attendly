@@ -1,4 +1,4 @@
-
+import { AT_RISK_LIMIT } from "../utils/attendanceAlerts";
 import { useState, type FormEvent } from "react";
 import {
   BookOpen,
@@ -244,7 +244,7 @@ export default function Courses() {
               ) {
                 attendanceStatus = "Below target";
                 statusClass = "below-target";
-              } else if (safeBunks <= 1) {
+              } else if (attendance.attendancePercentage <= AT_RISK_LIMIT) {
                 attendanceStatus = "At risk";
                 statusClass = "at-risk";
               } else {

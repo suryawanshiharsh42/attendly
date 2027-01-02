@@ -1,9 +1,11 @@
-
 import type { Course, Lecture } from "../types";
 import {
   calculateAttendance,
   calculateAdditionalAbsences,
 } from "./attendance";
+
+/** Up to and including this percentage, a met target still counts as at risk. */
+export const AT_RISK_LIMIT = 85;
 
 export type AttendanceGoalStatus =
   | "NO_DATA"
@@ -65,7 +67,7 @@ export function getAttendanceGoalAlert(
     course.targetAttendance
   );
 
-  if (safeAbsences <= 1) {
+  if (summary.attendancePercentage <= AT_RISK_LIMIT) {
     return {
       ...baseAlert,
       safeAbsences,
@@ -73,7 +75,7 @@ export function getAttendanceGoalAlert(
       message:
         safeAbsences === 0
           ? "You cannot afford another absence without falling below your target."
-          : "You can afford only one more absence.",
+          : `You can safely miss only ${safeAbsences} more lecture(s).`,
     };
   }
 

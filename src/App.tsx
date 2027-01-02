@@ -1,4 +1,4 @@
-
+import { AT_RISK_LIMIT } from "./utils/attendanceAlerts";
 import MainLayout from "./components/layout/MainLayout";
 import { useApp } from "./context/AppContext";
 import {
@@ -92,7 +92,7 @@ function App() {
       goalStatus = "no-data";
     } else if (summary.attendancePercentage < course.targetAttendance) {
       goalStatus = "below-target";
-    } else if (safeBunks <= 1) {
+    } else if (summary.attendancePercentage <= AT_RISK_LIMIT) {
       goalStatus = "at-risk";
     } else {
       goalStatus = "on-track";

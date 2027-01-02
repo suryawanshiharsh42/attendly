@@ -1,4 +1,3 @@
-
 import { describe, it, expect } from "vitest";
 import type { Course, Lecture } from "../types";
 import {
@@ -94,7 +93,7 @@ describe("getAttendanceGoalAlert", () => {
     const result = getAttendanceGoalAlert(course, lectures);
 
     expect(result.attendancePercentage).toBe(100);
-    expect(result.status).toBe("AT_RISK");
+    expect(result.status).toBe("ON_TRACK");
   });
 });
 
